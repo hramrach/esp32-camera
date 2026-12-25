@@ -242,9 +242,12 @@ static esp_err_t camera_probe(const camera_config_t *config, camera_model_t *out
      * This loop probes each known sensor until a supported camera is detected
      */
     for(camera_model_id = 0; *out_camera_model == CAMERA_NONE && camera_model_id < CAMERA_MODEL_MAX ; camera_model_id++) {
+        ESP_LOGD(TAG, "Probing %s at 0x%02x", camera_sensor[camera_model_id].name, camera_sensor[camera_model_id].sccb_addr);
         slv_addr = camera_sensor[camera_model_id].sccb_addr;
 
-        if (ESP_OK != SCCB_Probe(slv_addr)) {
+        int probe_ret = SCCB_Probe(slv_addr);
+        ESP_LOGD(TAG, "SCCB_Probe 0x%02x: 0x%x", slv_addr, probe_ret);
+        if (ESP_OK != probe_ret) {
             continue;
         }
 

@@ -1238,6 +1238,7 @@ static int init_status(sensor_t *sensor)
 
 int esp32_camera_ov3640_detect(int slv_addr, sensor_id_t *id)
 {
+    ESP_LOGD(TAG, "Probing %s at 0x%x", TAG, slv_addr);
     if (OV3640_SCCB_ADDR == slv_addr) {
         uint8_t h = SCCB_Read16(slv_addr, 0x300A);
         uint8_t l = SCCB_Read16(slv_addr, 0x300B);

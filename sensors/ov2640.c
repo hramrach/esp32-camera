@@ -547,6 +547,7 @@ static int init_status(sensor_t *sensor){
 
 int esp32_camera_ov2640_detect(int slv_addr, sensor_id_t *id)
 {
+    ESP_LOGD(TAG, "Probing %s at 0x%x", TAG, slv_addr);
     if (OV2640_SCCB_ADDR == slv_addr) {
         SCCB_Write(slv_addr, 0xFF, 0x01);//bank sensor
         uint16_t PID = SCCB_Read(slv_addr, 0x0A);

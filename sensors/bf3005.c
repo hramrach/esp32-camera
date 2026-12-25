@@ -478,6 +478,7 @@ static int set_xclk(sensor_t *sensor, int timer, int xclk)
 
 int esp32_camera_bf3005_detect(int slv_addr, sensor_id_t *id)
 {
+    ESP_LOGD(TAG, "Probing %s at 0x%x", TAG, slv_addr);
     if (BF3005_SCCB_ADDR == slv_addr) {
         uint16_t PID = SCCB_Read(slv_addr, 0xFC);
         if (BF3005_PID == PID) {

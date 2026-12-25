@@ -779,6 +779,7 @@ static int set_gainceiling_dummy(sensor_t *sensor, gainceiling_t val)
 
 int esp32_camera_gc0308_detect(int slv_addr, sensor_id_t *id)
 {
+    ESP_LOGD(TAG, "Probing %s at 0x%x", TAG, slv_addr);
     if (GC0308_SCCB_ADDR == slv_addr) {
         write_reg(slv_addr, 0xfe, 0x00);
         uint8_t PID = SCCB_Read(slv_addr, 0x00);

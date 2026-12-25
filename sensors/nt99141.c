@@ -936,6 +936,7 @@ static int set_xclk(sensor_t *sensor, int timer, int xclk)
 
 int esp32_camera_nt99141_detect(int slv_addr, sensor_id_t *id)
 {
+    ESP_LOGD(TAG, "Probing %s at 0x%x", TAG, slv_addr);
     if (NT99141_SCCB_ADDR == slv_addr) {
         SCCB_Write16(slv_addr, 0x3008, 0x01);//bank sensor
         uint16_t h = SCCB_Read16(slv_addr, 0x3000);

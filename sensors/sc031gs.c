@@ -295,6 +295,7 @@ static int set_xclk(sensor_t *sensor, int timer, int xclk)
 
 int esp32_camera_sc031gs_detect(int slv_addr, sensor_id_t *id)
 {
+    ESP_LOGD(TAG, "Probing %s at 0x%x", TAG, slv_addr);
     if (SC031GS_SCCB_ADDR == slv_addr) {
         uint8_t MIDL = SCCB_Read16(slv_addr, SC031GS_PID_HIGH_REG);
         uint8_t MIDH = SCCB_Read16(slv_addr, SC031GS_PID_LOW_REG);
